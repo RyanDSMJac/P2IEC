@@ -2,6 +2,7 @@
   "name": "lab40",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Aplicação-base para avaliação prática de CI/CD",
   "main": "src/server.js",
   "scripts": {
