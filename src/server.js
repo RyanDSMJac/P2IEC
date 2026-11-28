@@ -1,6 +1,6 @@
 // Importa a aplicação HTTP.
-const { createServer } = require("node:http");
-const app = require("./app");
+import { createServer } from "node:http";
+import app from "./app.js";
 
 // Usa a porta do ambiente ou 3000 no desenvolvimento.
 const PORT = Number(process.env.PORT) || 3000;

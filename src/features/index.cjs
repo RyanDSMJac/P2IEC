@@ -1,6 +1,6 @@
 // Registra os 40 módulos independentes.
 const modules = [
-  require("./feature10"),
+  require("./feature10.cjs"),
 ];
 
 // Retorna apenas os metadados públicos dos módulos.

@@ -2,7 +2,7 @@
 // Execute com: node --test test/feature10.test.js
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const feature = require('../src/features/feature10');
+const feature = require('../src/features/feature10.cjs');
 test('conta palavras em texto comum', () => {
  assert.equal(feature.execute({ texto: 'Integração e Entrega Contínua' }).quantidade, 4);
 });
