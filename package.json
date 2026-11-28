@@ -11,7 +11,7 @@
     "test": "node --test test/feature10.test.cjs",
     "test:spec": "node --test --test-reporter=spec",
     "lint": "eslint .",
-    "test:smoke": "node scripts/smoke.cjs"
+    "test:smoke": "node scripts/smoke.test.cjs"
   },
   "engines": {
     "node": ">=20"
