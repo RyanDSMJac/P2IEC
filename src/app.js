@@ -55,27 +55,34 @@ function serveStatic(pathname, res) {
 
 // Roteia health check, catálogo, execução de módulos e interface.
 async function app(req, res) {
-  const url = new URL(req.url, "http://localhost");
-  if (req.method === "GET" && url.pathname === "/health")
-    return sendJson(res, 200, { status: "ok", application: "LAB40" });
-  if (req.method === "GET" && url.pathname === "/api/features")
-    return sendJson(res, 200, { total: 40, items: features.list() });
+  try {
+    const url = new URL(req.url, "http://localhost");
+    if (req.method === "GET" && url.pathname === "/health")
+      return sendJson(res, 200, { status: "ok", application: "LAB40" });
+    if (req.method === "GET" && url.pathname === "/api/features")
+      return sendJson(res, 200, { total: 40, items: features.list() });
 
-  const match = url.pathname.match(/^\/api\/features\/(\d+)$/);
-  if (req.method === "POST" && match) {
-    const id = Number(match[1]);
-    const feature = features.get(id);
-    if (!feature) return sendJson(res, 404, { error: "Funcionalidade não encontrada." });
-    if (!feature.implemented) return sendJson(res, 501, { error: "Funcionalidade ainda não implementada.", id, name: feature.name });
-    try {
-      const input = await readJson(req);
-      return sendJson(res, 200, { id, name: feature.name, result: feature.execute(input) });
-    } catch (error) {
-      return sendJson(res, 400, { error: error.message || "Erro ao executar funcionalidade." });
+    const match = url.pathname.match(/^\/api\/features\/(\d+)$/);
+    if (req.method === "POST" && match) {
+      const id = Number(match[1]);
+      const feature = features.get(id);
+      if (!feature) return sendJson(res, 404, { error: "Funcionalidade não encontrada." });
+      if (!feature.implemented) return sendJson(res, 501, { error: "Funcionalidade ainda não implementada.", id, name: feature.name });
+      try {
+        const input = await readJson(req);
+        return sendJson(res, 200, { id, name: feature.name, result: feature.execute(input) });
+      } catch (error) {
+        return sendJson(res, 400, { error: error.message || "Erro ao executar funcionalidade." });
+      }
     }
+    if (req.method === "GET") return serveStatic(url.pathname, res);
+    return sendJson(res, 405, { error: "Método HTTP não permitido." });
+  } catch (error) {
+    if (!res.headersSent) {
+      return sendJson(res, 500, { error: error.message || "Erro interno do servidor." });
+    }
+    res.end();
   }
-  if (req.method === "GET") return serveStatic(url.pathname, res);
-  return sendJson(res, 405, { error: "Método HTTP não permitido." });
 }
 
 export default app;
