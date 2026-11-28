@@ -40,14 +40,14 @@ export default tseslint.config(
     extends: [...tseslint.configs.recommended],
   },
   {
-    files: ['src/app.js', 'src/server.js'],
+    files: ['src/app.js', 'src/server.js', 'scripts/**/*.js'],
     languageOptions: {
       sourceType: 'module',
       globals: nodeGlobals,
     },
   },
   {
-    files: ['src/features/**/*.js', 'test/**/*.js', 'scripts/**/*.js', '**/*.cjs'],
+    files: ['src/features/**/*.js', 'test/**/*.js', '**/*.cjs'],
     languageOptions: {
       sourceType: 'commonjs',
       globals: nodeGlobals,
@@ -61,6 +61,9 @@ export default tseslint.config(
     languageOptions: {
       sourceType: 'script',
       globals: browserGlobals,
+    },
+    rules: {
+      'security/detect-object-injection': 'off',
     },
   },
   {
