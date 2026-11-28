@@ -1,6 +1,6 @@
-const assert = require("node:assert/strict");
-const { createServer } = require("node:http");
-const app = require("../src/app");
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import app from "../src/app.js";
 
 async function requestJson(baseUrl, pathname) {
   const response = await fetch(`${baseUrl}${pathname}`);
