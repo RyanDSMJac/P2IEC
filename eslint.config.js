@@ -40,7 +40,14 @@ export default tseslint.config(
     extends: [...tseslint.configs.recommended],
   },
   {
-    files: ['src/**/*.js', 'test/**/*.js', '**/*.cjs'],
+    files: ['src/app.js', 'src/server.js'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: nodeGlobals,
+    },
+  },
+  {
+    files: ['src/features/**/*.js', 'test/**/*.js', 'scripts/**/*.js', '**/*.cjs'],
     languageOptions: {
       sourceType: 'commonjs',
       globals: nodeGlobals,
